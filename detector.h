@@ -21,4 +21,23 @@ int looks_encrypted(const char *path, double threshold);
 size_t scan_dir(const char *dir, double threshold,
                 char **flagged, size_t max);
 
+
+/* ============ BONUS ============ */
+
+typedef struct {
+    char  *path;
+    double entropy;
+} file_entropy_t;
+
+
+size_t snapshot_dir(const char *dir, file_entropy_t **out);
+
+
+size_t count_entropy_jumps(const file_entropy_t *before, size_t n_before,
+                           const file_entropy_t *after,  size_t n_after,
+                           double low_thresh, double high_thresh);
+
+int detect_ransomware(const char *dir,
+                      double low_thresh, double high_thresh,
+                      size_t min_files);
 #endif
